@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f3d3e">
+<meta name="theme-color" content="#020807">
 <title>Mi Tratamiento</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -74,12 +74,98 @@ details{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:
 details summary{cursor:pointer;font-weight:600}
 ul{padding-left:20px;margin:6px 0}
 li{margin:3px 0}
+
+/* ============ TEMA FUTURISTA / MATRIX ============ */
+:root{
+  --bg:#020807; --card:rgba(3,14,12,.55); --ink:#d8fff0; --muted:#79b9a3; --line:rgba(0,255,163,.2);
+  --pri:#00ffa3; --pri2:#00d4ff; --acc:#ff2bd6; --ok:#39ff88; --warn:#ffc83d; --bad:#ff4d6d; --soft:rgba(0,255,163,.07);
+  --glow:0 0 12px rgba(0,255,163,.55); --r:14px;
+}
+html{background:var(--bg);color-scheme:dark}
+body{background:transparent;font-family:"Rajdhani","Segoe UI",system-ui,sans-serif;font-size:17px;letter-spacing:.2px}
+#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.6;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.5}
+header{background:rgba(1,10,8,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 0 24px rgba(0,255,163,.15);display:flex;align-items:center;gap:10px}
+header>div{flex:1;min-width:0}
+header h1{font-family:"Orbitron",sans-serif;font-size:17px;letter-spacing:1.5px;text-transform:uppercase;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(0,255,163,.5));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header small{color:var(--muted);font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:1px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.musicbtn{border:1px solid var(--pri);background:rgba(0,255,163,.08);color:var(--pri);border-radius:999px;height:40px;min-width:40px;padding:0 12px;font:600 13px "Share Tech Mono",monospace;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:var(--glow)}
+.musicbtn.on{background:var(--pri);color:#00150e}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.eq i{width:3px;background:currentColor;height:4px;border-radius:1px}
+.musicbtn.on .eq i{animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s!important}.eq i:nth-child(3){animation-delay:.45s!important}.eq i:nth-child(4){animation-delay:.1s!important}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+#vol{width:70px;accent-color:var(--pri);display:none;padding:0;border:0;background:none}
+#vol.on{display:block}
+.card{background:var(--card);backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px);border:1px solid var(--line);box-shadow:0 0 0 1px rgba(0,255,163,.04),0 8px 30px rgba(0,0,0,.45),inset 0 0 30px rgba(0,255,163,.03);position:relative;animation:rise .5s ease both}
+.card::before,.card::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--pri);opacity:.8;pointer-events:none}
+.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-radius:var(--r) 0 0 0}
+.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-radius:0 0 var(--r) 0}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card h2{font-family:"Orbitron",sans-serif;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;color:var(--pri);text-shadow:0 0 8px rgba(0,255,163,.45)}
+.card h3{color:var(--pri2);font-family:"Orbitron",sans-serif;font-size:12.5px;letter-spacing:1px;text-transform:uppercase}
+.stat{background:rgba(0,255,163,.05);border:1px solid var(--line)}
+.stat b{font-family:"Orbitron",sans-serif;color:var(--pri);text-shadow:var(--glow);font-size:21px}
+.stat small{color:var(--muted);font-family:"Share Tech Mono",monospace;font-size:11.5px}
+label{color:var(--muted);font-family:"Share Tech Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+input,select,textarea{background:rgba(0,0,0,.55);color:var(--ink);border:1px solid var(--line);font-family:"Share Tech Mono",monospace}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:var(--glow)}
+select option{background:#04120f}
+.btn{background:linear-gradient(90deg,var(--pri),var(--pri2));color:#00150e;font-family:"Orbitron",sans-serif;letter-spacing:1px;text-transform:uppercase;font-size:13.5px;box-shadow:0 0 18px rgba(0,255,163,.35);transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn:hover{box-shadow:0 0 28px rgba(0,255,163,.6)}
+.btn.alt{background:transparent;color:var(--pri);border:1px solid var(--pri);box-shadow:none}
+.btn.acc{background:linear-gradient(90deg,var(--acc),#8a5cff);color:#fff;box-shadow:0 0 18px rgba(255,43,214,.45)}
+.chip{background:rgba(0,0,0,.45);color:var(--ink);border:1px solid var(--line);font-family:"Share Tech Mono",monospace}
+.chip.on{background:var(--pri);color:#00150e;border-color:var(--pri);box-shadow:var(--glow)}
+.bar{background:rgba(255,255,255,.06);border:1px solid var(--line);height:14px}
+.bar i{background:linear-gradient(90deg,var(--pri),var(--pri2),var(--acc));box-shadow:0 0 14px rgba(0,255,163,.7);position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:shine 2.4s infinite}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.quote{background:linear-gradient(135deg,rgba(0,255,163,.14),rgba(0,212,255,.10) 60%,rgba(255,43,214,.12));border:1px solid rgba(0,255,163,.45)}
+.quote p{font-family:"Orbitron",sans-serif;font-size:16px;line-height:1.5;color:#eafff6;text-shadow:0 0 10px rgba(0,255,163,.5)}
+.quote small{font-family:"Share Tech Mono",monospace;color:var(--pri)}
+.muted{color:var(--muted)}
+.tag{background:rgba(0,255,163,.1);color:var(--pri);border:1px solid var(--line)}
+.tag.w{background:rgba(255,200,61,.12);color:var(--warn);border-color:rgba(255,200,61,.35)}
+.tag.b{background:rgba(255,77,109,.12);color:var(--bad);border-color:rgba(255,77,109,.4)}
+.tag.g{background:rgba(57,255,136,.12);color:var(--ok);border-color:rgba(57,255,136,.35)}
+th{color:var(--pri2);font-family:"Share Tech Mono",monospace;text-transform:uppercase;font-size:11px}
+td,th{border-bottom:1px solid var(--line)}
+.meal{background:rgba(255,43,214,.06);border-left-color:var(--acc)}
+.meal b{color:var(--acc);font-family:"Orbitron",sans-serif;font-size:11.5px}
+.ex{background:rgba(0,212,255,.06);border-left-color:var(--pri2)}
+.badge{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:#4d6b61;font-family:"Share Tech Mono",monospace}
+.badge.on{background:rgba(0,255,163,.08);border-color:var(--pri);color:var(--ink);box-shadow:var(--glow)}
+.warnbox{background:rgba(255,200,61,.08);border:1px solid rgba(255,200,61,.4);color:#ffe7a8}
+.okbox{background:rgba(0,255,163,.07);border:1px solid rgba(0,255,163,.35);color:#c9ffe9}
+details{background:rgba(0,0,0,.35);border:1px solid var(--line)}
+details summary{color:var(--pri2)}
+nav{background:rgba(1,10,8,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,255,163,.12)}
+nav button{color:var(--muted);font-family:"Share Tech Mono",monospace;text-transform:uppercase;font-size:10px;letter-spacing:.5px}
+nav button.on{color:var(--pri);text-shadow:var(--glow)}
+nav button.on span{filter:drop-shadow(0 0 6px rgba(0,255,163,.9))}
+.toast{background:rgba(0,20,15,.92);border:1px solid var(--pri);color:var(--pri);box-shadow:var(--glow);font-family:"Share Tech Mono",monospace}
+svg text{fill:var(--muted);font-family:"Share Tech Mono",monospace}
+a{color:var(--pri2)}
+.glitch{animation:glitch 6s infinite}
+@keyframes glitch{0%,96%,100%{transform:none}97%{transform:translate(1px,-1px);filter:hue-rotate(40deg)}98%{transform:translate(-1px,1px)}}
+@media (prefers-reduced-motion:reduce){.card,.bar i::after,.glitch{animation:none}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 </head>
 <body>
+<canvas id="matrix" aria-hidden="true"></canvas>
 <header>
-  <h1 id="hdrTitle">Mi Tratamiento 💪</h1>
-  <small id="hdrSub">Registro personal · Mounjaro</small>
+  <div>
+    <h1 id="hdrTitle" class="glitch">Mi Tratamiento</h1>
+    <small id="hdrSub">// MOUNJARO · MI REGISTRO</small>
+  </div>
+  <input type="range" id="vol" min="0" max="100" value="45" aria-label="Volumen">
+  <button class="musicbtn" id="musicBtn" aria-label="Música de fondo"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="musicLbl">CHILL</span></button>
 </header>
 <main id="app"></main>
 <nav id="nav">
@@ -218,18 +304,18 @@ function lineChart(points, opts={}){
   if(points.length<2) return '<p class="muted">Cargá al menos 2 registros para ver el gráfico.</p>';
   const W=640,H=200,pl=34,pr=10,pt=10,pb=24;
   const xs=points.map(p=>new Date(p.d+'T12:00').getTime());
-  const series = opts.series || [{k:'v',c:'#1f6f6b'}];
+  const series = opts.series || [{k:'v',c:'#00ffa3'}];
   let vals=[]; points.forEach(p=>series.forEach(s=>{ if(p[s.k]!=null) vals.push(p[s.k]); }));
   if(opts.goal!=null) vals.push(opts.goal);
   let mn=Math.min(...vals), mx=Math.max(...vals); if(mn===mx){mn-=1;mx+=1;} const pad=(mx-mn)*.1; mn-=pad; mx+=pad;
   const x0=Math.min(...xs), x1=Math.max(...xs);
   const X=t=>pl+(W-pl-pr)*((t-x0)/((x1-x0)||1)), Y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
   let g='';
-  for(let i=0;i<=4;i++){ const v=mn+(mx-mn)*i/4, y=Y(v); g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#eee"/><text x="2" y="${y+3}">${fmt(v,0)}</text>`; }
-  if(opts.goal!=null){ const y=Y(opts.goal); g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e8724a" stroke-dasharray="5 4"/><text x="${W-pr-40}" y="${y-4}" style="fill:#e8724a">meta</text>`; }
+  for(let i=0;i<=4;i++){ const v=mn+(mx-mn)*i/4, y=Y(v); g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="rgba(0,255,163,.12)"/><text x="2" y="${y+3}">${fmt(v,0)}</text>`; }
+  if(opts.goal!=null){ const y=Y(opts.goal); g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#ff2bd6" stroke-dasharray="5 4"/><text x="${W-pr-40}" y="${y-4}" style="fill:#ff2bd6">meta</text>`; }
   series.forEach(s=>{
     const pts=points.map((p,i)=>p[s.k]!=null?[X(xs[i]),Y(p[s.k])]:null).filter(Boolean);
-    g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+    g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" style="filter:drop-shadow(0 0 4px ${s.c})" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
     pts.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${s.c}"/>`);
   });
   g+=`<text x="${pl}" y="${H-6}">${fdate(points[0].d)}</text><text x="${W-pr-80}" y="${H-6}">${fdate(points[points.length-1].d)}</text>`;
@@ -472,7 +558,7 @@ function histView(){
   const p=P(); if(p.bpS&&p.bpD&&!bps.some(x=>x.d<=p.startDate)) bps.unshift({d:p.startDate,s:+p.bpS,dd:+p.bpD});
   const symCount={}; entries.forEach(([,l])=>(l.sym||[]).forEach(x=>symCount[x]=(symCount[x]||0)+1));
   const moods=entries.filter(([,l])=>l.mood).slice(0,14).reverse();
-  return `<div class="card"><h2>❤️ Presión arterial</h2>${lineChart(bps,{series:[{k:'s',c:'#c2453b'},{k:'dd',c:'#1f6f6b'}]})}<p class="muted">Rojo: máxima · Verde: mínima</p></div>
+  return `<div class="card"><h2>❤️ Presión arterial</h2>${lineChart(bps,{series:[{k:'s',c:'#ff4d6d'},{k:'dd',c:'#00d4ff'}]})}<p class="muted">Rojo: máxima · Celeste: mínima</p></div>
   <div class="card"><h2>😊 Ánimo últimos días</h2>${moods.length?`<p style="font-size:24px;letter-spacing:4px;margin:0">${moods.map(([,l])=>MOODS[l.mood-1]).join('')}</p>`:'<p class="muted">Sin datos aún.</p>'}</div>
   <div class="card"><h2>🩹 Síntomas más frecuentes</h2>${Object.keys(symCount).length?Object.entries(symCount).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="tag w">${k} · ${v}</span>`).join(''):'<p class="muted">Ningún síntoma registrado 🎉</p>'}</div>
   <div class="card"><h2>📒 Todos mis días (${entries.length})</h2>
@@ -545,7 +631,7 @@ window.go = v => { view=v; sub=''; render(); window.scrollTo(0,0); };
 window.render = function(){
   const app=$('#app');
   if(!P()){ app.innerHTML=V.setup(); $('#nav').style.display='none'; }
-  else { $('#nav').style.display='flex'; app.innerHTML=V[view](); $('#hdrTitle').textContent = P().name? `Vamos, ${P().name} 💪` : 'Mi Tratamiento 💪'; }
+  else { $('#nav').style.display='flex'; app.innerHTML=V[view](); $('#hdrTitle').textContent = P().name? `Vamos, ${P().name}` : 'Mi Tratamiento'; }
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
   app.querySelectorAll('.chips .chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
   app.querySelectorAll('.scale').forEach(s=>s.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ const was=c.classList.contains('on'); s.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); if(!was) c.classList.add('on'); }));
@@ -553,6 +639,150 @@ window.render = function(){
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 render();
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+
+<script>
+/* ================== LLUVIA DE NÚMEROS (estilo Matrix) ================== */
+(() => {
+  const cv = document.getElementById('matrix'), cx = cv.getContext('2d');
+  const CH = '0123456789012345678901234567890123456789アカサタナハマヤラワｱｲｳｴｵｶｷｸｹｺ+-×÷=%.';
+  const FS = 16; let cols = 0, drops = [], speed = [], W = 0, H = 0, pulse = 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    const dpr = Math.min(2, window.devicePixelRatio||1);
+    W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+    cols = Math.ceil(W/FS);
+    drops = Array.from({length:cols}, () => Math.random()*-H/FS);
+    speed = Array.from({length:cols}, () => .35 + Math.random()*.75);
+    cx.fillStyle = '#020807'; cx.fillRect(0,0,W,H);
+  }
+  let last = 0;
+  function frame(t){
+    if(!reduce) requestAnimationFrame(frame);
+    if(!reduce && t - last < 45) return; last = t;
+    cx.fillStyle = 'rgba(2,8,7,0.10)'; cx.fillRect(0,0,W,H);
+    cx.font = `${FS}px "Share Tech Mono", monospace`;
+    pulse *= .9;
+    for(let i=0;i<cols;i++){
+      const y = drops[i]*FS, ch = CH[(Math.random()*CH.length)|0];
+      // cabeza brillante
+      cx.fillStyle = `rgba(210,255,240,${.85+pulse*.15})`; cx.fillText(ch, i*FS, y);
+      // estela
+      cx.fillStyle = i%7===0 ? 'rgba(0,212,255,.75)' : `rgba(0,255,163,${.55+pulse*.4})`;
+      cx.fillText(CH[(Math.random()*CH.length)|0], i*FS, y-FS);
+      drops[i] += speed[i] * (1 + pulse*1.5);
+      if(y > H && Math.random() > .975) drops[i] = Math.random()*-20;
+    }
+  }
+  addEventListener('resize', size); size();
+  if(reduce){ for(let k=0;k<60;k++) frame(k*50); } else requestAnimationFrame(frame);
+  window.matrixPulse = v => { pulse = Math.max(pulse, v); }; // la música hace "latir" la lluvia
+})();
+
+/* ================== MÚSICA LOUNGE / CHILL OUT (generada en vivo, sin archivos) ================== */
+const Lounge = (() => {
+  let ctx, master, bus, rev, dly, timer, step = 0, nextT = 0, on = false, chordNodes = [];
+  const BPM = 84, SPB = 60/BPM/4; // segundos por semicorchea
+  const mtof = m => 440*Math.pow(2,(m-69)/12);
+  // Fmaj9 → Em9 → Dm9 → Cmaj9 (2 compases cada uno)
+  const CH = [[53,57,60,64,67],[52,55,59,62,66],[50,53,57,60,64],[48,52,55,59,62]];
+  const ROOT = [41,40,38,36];
+  const SCALE = [69,72,74,76,79,81,84,86]; // pentatónica de La menor, registro agudo
+  function impulse(sec){ const n=ctx.sampleRate*sec, b=ctx.createBuffer(2,n,ctx.sampleRate); for(let c=0;c<2;c++){ const d=b.getChannelData(c); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6); } return b; }
+  let noiseBuf;
+  function noise(){ const s=ctx.createBufferSource(); s.buffer=noiseBuf; return s; }
+  function init(){
+    ctx = new (window.AudioContext||window.webkitAudioContext)();
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const nd = noiseBuf.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value=-18; comp.ratio.value=3;
+    master = ctx.createGain(); master.gain.value = 0; master.connect(comp); comp.connect(ctx.destination);
+    bus = ctx.createGain(); bus.connect(master);
+    rev = ctx.createConvolver(); rev.buffer = impulse(3.2); const rg = ctx.createGain(); rg.gain.value=.45; rev.connect(rg); rg.connect(master);
+    dly = ctx.createDelay(2); dly.delayTime.value = SPB*3; const fb = ctx.createGain(); fb.gain.value=.38; const lp = ctx.createBiquadFilter(); lp.frequency.value=2600;
+    dly.connect(lp); lp.connect(fb); fb.connect(dly); lp.connect(master); lp.connect(rev);
+    // crujido de vinilo suave
+    const crackle = noise(); crackle.loop = true; const cf = ctx.createBiquadFilter(); cf.type='highpass'; cf.frequency.value=3000; const cg = ctx.createGain(); cg.gain.value=.006; crackle.connect(cf); cf.connect(cg); cg.connect(master); crackle.start();
+  }
+  function out(node, wet=.3, delay=0){ node.connect(bus); if(wet){ const g=ctx.createGain(); g.gain.value=wet; node.connect(g); g.connect(rev); } if(delay){ const g=ctx.createGain(); g.gain.value=delay; node.connect(g); g.connect(dly); } }
+  function pad(notes, t, dur){
+    const f = ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=700; f.Q.value=2;
+    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value=.12; lg.gain.value=380; lfo.connect(lg); lg.connect(f.frequency); lfo.start(t); lfo.stop(t+dur+2);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.055,t+1.6); g.gain.setValueAtTime(.055,t+dur-.4); g.gain.linearRampToValueAtTime(0,t+dur+1.8);
+    f.connect(g); out(g,.6);
+    notes.forEach(n => [-7,7].forEach(det => { const o=ctx.createOscillator(); o.type='sawtooth'; o.frequency.value=mtof(n); o.detune.value=det; o.connect(f); o.start(t); o.stop(t+dur+2); }));
+  }
+  function bass(m, t, d){
+    const o=ctx.createOscillator(), o2=ctx.createOscillator(), g=ctx.createGain(), f=ctx.createBiquadFilter();
+    o.type='sine'; o2.type='triangle'; o.frequency.value=o2.frequency.value=mtof(m); f.frequency.value=420;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.32,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(f); o2.connect(f); f.connect(g); out(g,0); [o,o2].forEach(x=>{x.start(t); x.stop(t+d+.05);});
+  }
+  function kick(t){
+    const o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.setValueAtTime(110,t); o.frequency.exponentialRampToValueAtTime(42,t+.18);
+    g.gain.setValueAtTime(.55,t); g.gain.exponentialRampToValueAtTime(.001,t+.35); o.connect(g); out(g,0); o.start(t); o.stop(t+.4);
+    const ms = (t-ctx.currentTime)*1000; setTimeout(()=>window.matrixPulse&&window.matrixPulse(.9), Math.max(0,ms));
+  }
+  function hat(t, v=.04, d=.05, freq=8000){
+    const s=noise(), f=ctx.createBiquadFilter(), g=ctx.createGain(); f.type='highpass'; f.frequency.value=freq;
+    g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+d); s.connect(f); f.connect(g); out(g,.1); s.start(t, Math.random()*.5); s.stop(t+d+.02);
+  }
+  function rim(t){
+    const s=noise(), f=ctx.createBiquadFilter(), g=ctx.createGain(); f.type='bandpass'; f.frequency.value=1900; f.Q.value=4;
+    g.gain.setValueAtTime(.16,t); g.gain.exponentialRampToValueAtTime(.001,t+.12); s.connect(f); f.connect(g); out(g,.5); s.start(t, Math.random()*.5); s.stop(t+.15);
+  }
+  function keys(m, t){ // tipo Rhodes / campanita
+    const g=ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.07,t+.01); g.gain.exponentialRampToValueAtTime(.001,t+1.6);
+    [[1,1],[2,.25],[3.01,.08]].forEach(([h,a])=>{ const o=ctx.createOscillator(), og=ctx.createGain(); o.type='sine'; o.frequency.value=mtof(m)*h; og.gain.value=a; o.connect(og); og.connect(g); o.start(t); o.stop(t+1.7); });
+    out(g,.5,.45);
+  }
+  function schedule(s, t){
+    const bar = Math.floor(s/16), pos = s%16, ci = Math.floor(bar/2)%4;
+    if(s%32===0) pad(CH[ci], t, SPB*32);
+    if(pos===0||pos===10) kick(t);
+    if(pos===8&&Math.random()<.35) kick(t);
+    if(pos===4||pos===12) rim(t);
+    if(pos%4===2) hat(t,.05,.06);
+    else if(Math.random()<.5) hat(t,.012,.03,10000);
+    if(pos===0) bass(ROOT[ci], t, SPB*5);
+    if(pos===6) bass(ROOT[ci]+12, t, SPB*2);
+    if(pos===10) bass(ROOT[ci]+7, t, SPB*4);
+    if(pos%2===0 && Math.random()<.22) keys(SCALE[(Math.random()*SCALE.length)|0], t + (Math.random()*.02));
+  }
+  function tick(){ while(nextT < ctx.currentTime + .15){ schedule(step, nextT); nextT += SPB; step++; } }
+  return {
+    get playing(){ return on; },
+    async start(vol){
+      if(!ctx) init();
+      await ctx.resume(); on = true; nextT = ctx.currentTime + .1;
+      master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(vol, ctx.currentTime + 3);
+      clearInterval(timer); timer = setInterval(tick, 25);
+    },
+    stop(){
+      if(!ctx) return; on = false; clearInterval(timer);
+      master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.2);
+      setTimeout(()=>{ if(!on) ctx.suspend(); }, 1400);
+    },
+    volume(v){ if(ctx&&on) master.gain.setTargetAtTime(v, ctx.currentTime, .2); }
+  };
+})();
+
+(() => {
+  const btn = document.getElementById('musicBtn'), lbl = document.getElementById('musicLbl'), vol = document.getElementById('vol');
+  vol.value = localStorage.getItem('mt_vol') || 45;
+  const v = () => (+vol.value/100) * .9;
+  const ui = () => { btn.classList.toggle('on', Lounge.playing); vol.classList.toggle('on', Lounge.playing); lbl.textContent = Lounge.playing ? 'ON' : 'CHILL'; };
+  btn.onclick = async () => {
+    if(Lounge.playing){ Lounge.stop(); localStorage.setItem('mt_music','0'); }
+    else { await Lounge.start(v()); localStorage.setItem('mt_music','1'); }
+    ui();
+  };
+  vol.oninput = () => { Lounge.volume(v()); localStorage.setItem('mt_vol', vol.value); };
+  // Si la dejaste prendida, arranca sola con tu primer toque (los navegadores no permiten audio sin interacción)
+  if(localStorage.getItem('mt_music')==='1'){
+    const go1 = async e => { if(e.target.closest && e.target.closest('#musicBtn')) return; removeEventListener('pointerdown', go1, true); if(!Lounge.playing){ await Lounge.start(v()); ui(); } };
+    addEventListener('pointerdown', go1, true);
+  }
+})();
 </script>
 </body>
 </html>
