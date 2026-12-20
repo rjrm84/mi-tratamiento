@@ -1,0 +1,14 @@
+{
+  "name": "Mi Tratamiento",
+  "short_name": "Mi Tratamiento",
+  "description": "Registro personal de tratamiento, peso, presión, ánimo, comidas y ejercicio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ee",
+  "theme_color": "#0f3d3e",
+  "lang": "es",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

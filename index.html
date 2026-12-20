@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d3e">
+<title>Mi Tratamiento</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{
+  --bg:#f6f3ee; --card:#fff; --ink:#1d2a2b; --muted:#6b7778; --line:#e6e1d8;
+  --pri:#0f3d3e; --pri2:#1f6f6b; --acc:#e8724a; --ok:#2f8f5b; --warn:#d99a1e; --bad:#c2453b;
+  --soft:#e9f2f0; --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{background:var(--pri);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 16px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
+header small{opacity:.8}
+main{max-width:720px;margin:0 auto;padding:14px 14px 110px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:9}
+nav button{flex:1;background:none;border:0;font-size:11px;color:var(--muted);padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button span{font-size:21px;line-height:1}
+nav button.on{color:var(--pri);font-weight:700}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);border:1px solid var(--line)}
+.card h2{margin:0 0 10px;font-size:17px}
+.card h3{margin:14px 0 6px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--soft);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:22px;color:var(--pri)}
+.stat small{color:var(--muted);font-size:12px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+.btn{display:inline-block;background:var(--pri);color:#fff;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%;margin-top:12px}
+.btn.alt{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}
+.btn.acc{background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;user-select:none}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.scale{display:flex;gap:6px}
+.scale .chip{flex:1;text-align:center;font-size:20px;padding:8px 0}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri2),var(--acc));border-radius:99px}
+.quote{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0}
+.quote p{font-size:18px;margin:0 0 6px;font-weight:600}
+.muted{color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--pri);margin:2px}
+.tag.w{background:#fdf1dc;color:#8a5a00}.tag.b{background:#fbe3e0;color:var(--bad)}.tag.g{background:#dff2e7;color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+.meal{border-left:4px solid var(--acc);padding:6px 10px;margin:8px 0;background:#fffaf6;border-radius:0 10px 10px 0}
+.meal b{color:var(--acc);font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+.ex{border-left:4px solid var(--pri2);padding:6px 10px;margin:8px 0;background:#f3f9f8;border-radius:0 10px 10px 0}
+.badge{display:inline-flex;flex-direction:column;align-items:center;width:31%;margin:1%;padding:10px 4px;border-radius:12px;background:#f1efe9;text-align:center;font-size:12px;color:#aaa}
+.badge span{font-size:28px;filter:grayscale(1);opacity:.4}
+.badge.on{background:#fff4e8;color:var(--ink)}
+.badge.on span{filter:none;opacity:1}
+.tabs2{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.tabs2 .chip{white-space:nowrap}
+.warnbox{background:#fff6e5;border:1px solid #f1d49a;border-radius:12px;padding:10px 12px;font-size:14px}
+.okbox{background:#e8f5ee;border:1px solid #b9dfc8;border-radius:12px;padding:10px 12px;font-size:14px}
+svg text{font-size:10px;fill:var(--muted)}
+.hide{display:none}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+details{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fff}
+details summary{cursor:pointer;font-weight:600}
+ul{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hdrTitle">Mi Tratamiento 💪</h1>
+  <small id="hdrSub">Registro personal · Mounjaro</small>
+</header>
+<main id="app"></main>
+<nav id="nav">
+  <button data-v="home" class="on"><span>🏠</span>Inicio</button>
+  <button data-v="log"><span>📝</span>Hoy</button>
+  <button data-v="dose"><span>💉</span>Dosis</button>
+  <button data-v="food"><span>🥗</span>Comidas</button>
+  <button data-v="ex"><span>🚶</span>Ejercicio</button>
+  <button data-v="more"><span>☰</span>Más</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== DATOS (solo en este dispositivo) ================== */
+const KEY = 'miTratamiento_v1';
+const todayISO = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const DEF = { profile:null, logs:{}, injections:[] };
+let S = load();
+function load(){ try{ return Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY))||{}); }catch(e){ return {...DEF}; } }
+function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),2800); }
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => (v===''||v==null||isNaN(+v)) ? null : +v;
+const fmt = (n,d=1) => n==null||isNaN(n) ? '—' : (+n).toLocaleString('es-AR',{maximumFractionDigits:d,minimumFractionDigits:0});
+const dayDiff = (a,b) => Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const addDays = (iso,n) => { const d=new Date(iso+'T12:00'); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+const fdate = iso => new Date(iso+'T12:00').toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short'});
+
+/* ================== CONTENIDO ================== */
+const DOSES = [2.5,5,7.5,10,12.5,15];
+const SITES = ['Abdomen izquierdo','Abdomen derecho','Muslo izquierdo','Muslo derecho','Brazo izquierdo','Brazo derecho'];
+const SYMPTOMS = ['Náuseas','Vómitos','Estreñimiento','Diarrea','Reflujo/acidez','Fatiga','Dolor de cabeza','Mareo','Poco apetito','Hinchazón','Dolor abdominal','Reacción en el sitio'];
+const MOODS = ['😣','😕','😐','🙂','😄'];
+const QUOTES = [
+ 'Cada día que registrás es un día que elegís tu salud.',
+ 'No tenés que ser perfecto, tenés que ser constante.',
+ 'Tu cuerpo está cambiando aunque la balanza a veces no lo muestre.',
+ 'Un paso más que ayer ya es progreso.',
+ 'Estás bajando peso, pero sobre todo estás ganando años.',
+ 'La presión, el sueño, las rodillas: todo te lo va a agradecer.',
+ 'Los días difíciles también cuentan. Registralos y seguí.',
+ 'Comer despacio, tomar agua, moverte un poco: hoy alcanza con eso.',
+ 'El medicamento es una herramienta. Vos sos el que hace el trabajo.',
+ 'Mirá cuánto avanzaste, no cuánto falta.',
+ 'Dormir mejor, respirar mejor, vivir mejor: ese es el premio.',
+ 'La meta se construye con días comunes bien hechos.',
+ 'Si hoy fue malo, mañana es una página nueva.',
+ 'Tu yo del futuro te está mirando con orgullo.'
+];
+const MILESTONES = [
+ {pct:3,  t:'Mejoran glucemia y triglicéridos', d:'Con un 3% menos ya se ven cambios en azúcar en sangre y grasas.'},
+ {pct:5,  t:'Baja la presión arterial', d:'Perder ~5% del peso suele bajar la presión varios mmHg y mejora la sensibilidad a la insulina.'},
+ {pct:10, t:'Mejora la apnea del sueño', d:'Con ~10% menos el ronquido y las pausas respiratorias suelen disminuir de forma notable; menos carga en rodillas y caderas.'},
+ {pct:15, t:'Gran salto cardiovascular', d:'Mejoran colesterol, hígado graso, presión y movilidad. Algunas personas reducen medicación (siempre con su médico).'},
+ {pct:20, t:'Transformación', d:'Gran parte de las consecuencias de la obesidad se reducen fuertemente. ¡Es tu vida nueva!'}
+];
+
+const MENU = [
+ {d:'Día 1', m:[
+  ['Desayuno','2 huevos revueltos + 1 tostada integral + rodajas de tomate. Café o mate.'],
+  ['Almuerzo','Pechuga de pollo a la plancha (tamaño palma) + ensalada grande (lechuga, tomate, zanahoria) + ½ taza de arroz integral.'],
+  ['Merienda','Yogur natural descremado + 1 cda de avena + 4 frutillas.'],
+  ['Cena','Filet de merluza al horno + calabaza y zapallitos al vapor.']]},
+ {d:'Día 2', m:[
+  ['Desayuno','Yogur descremado (1 pote) + 3 cdas de avena + ½ banana.'],
+  ['Almuerzo','Guiso de lentejas con verduras (1 taza, poca sal) + ensalada de hojas.'],
+  ['Merienda','1 porción de queso fresco light (tamaño cajita de fósforos) + 1 manzana.'],
+  ['Cena','Tortilla de espinaca al horno (2 huevos) + ensalada de tomate.']]},
+ {d:'Día 3', m:[
+  ['Desayuno','Tostada integral con ricota y tomate + café con leche descremada.'],
+  ['Almuerzo','Milanesa de pollo AL HORNO + puré de calabaza (½ taza) + ensalada.'],
+  ['Merienda','10–12 almendras o nueces + 1 fruta.'],
+  ['Cena','Salteado de carne magra (peceto o nalga) con verduras (morrón, cebolla, brócoli).']]},
+ {d:'Día 4', m:[
+  ['Desayuno','Licuado: leche descremada + ½ banana + 2 cdas de avena. 1 huevo duro aparte.'],
+  ['Almuerzo','Ensalada completa: atún al agua, 1 huevo, 2 cdas de choclo, lechuga, tomate, zanahoria.'],
+  ['Merienda','Yogur descremado + fruta picada.'],
+  ['Cena','Suprema grillada + brócoli + ½ papa chica hervida.']]},
+ {d:'Día 5', m:[
+  ['Desayuno','Omelette de 2 huevos con espinaca y queso light + 1 fruta.'],
+  ['Almuerzo','Carne magra al horno (bola de lomo) + ensalada mixta + ½ taza de quinoa o arroz.'],
+  ['Merienda','Tostada integral + queso untable light + té.'],
+  ['Cena','Sopa casera de verduras (sin cubito) + pollo desmenuzado.']]},
+ {d:'Día 6', m:[
+  ['Desayuno','Avena cocida con leche descremada, canela y manzana rallada.'],
+  ['Almuerzo','Hamburguesa casera de carne magra (sin pan o pan integral chico) + ensalada.'],
+  ['Merienda','Ricota descremada (3 cdas) con canela + 1 fruta.'],
+  ['Cena','Zapallitos rellenos con carne magra, cebolla y un poco de queso.']]},
+ {d:'Día 7', m:[
+  ['Desayuno','2 huevos + 2 cdas de palta + 1 tostada integral.'],
+  ['Almuerzo','Día de asado moderado: porción palma de vacío desgrasado o pollo + muchas ensaladas. Sin chorizo/morcilla, poco pan.'],
+  ['Merienda','Fruta + yogur descremado.'],
+  ['Cena','Liviana: caldo casero + tortilla de verduras al horno.']]}
+];
+
+const PHASES = [
+ {w:[1,4], t:'Fase 1 · Arranque (semanas 1–4)', goal:75,
+  cardio:'Caminata 10–20 min, 5 días por semana, a ritmo que te permita hablar.',
+  str:['Sentarse y pararse de una silla · 2×8','Flexiones contra la pared · 2×8','Puente de glúteos en el piso o cama · 2×10','Remo con botellas de agua · 2×10','Plancha apoyado en la pared · 2×15 seg'],
+  freq:'Fuerza 2 días por semana (no seguidos).'},
+ {w:[5,8], t:'Fase 2 · Construcción (semanas 5–8)', goal:120,
+  cardio:'Caminata 25–35 min, 5 días. Podés sumar bici fija o pileta.',
+  str:['Sentadilla a silla · 3×10','Flexiones en mesada · 3×10','Puente de glúteos · 3×12','Remo con banda o botellas · 3×12','Estocada asistida (agarrado de una silla) · 2×8 por pierna','Plancha en rodillas · 3×20 seg'],
+  freq:'Fuerza 2–3 días por semana.'},
+ {w:[9,9999], t:'Fase 3 · Consolidación (semana 9 en adelante)', goal:180,
+  cardio:'150–300 min por semana: caminata rápida, bici, natación. 1–2 días con intervalos suaves (2 min rápido / 2 min suave).',
+  str:['Sentadilla con peso (mochila o mancuerna) · 3×12','Flexiones inclinadas · 3×12','Peso muerto rumano con mancuernas · 3×10','Remo con mancuerna · 3×12','Press de hombros sentado · 3×10','Plancha · 3×30 seg'],
+  freq:'Fuerza 3 días por semana. Clave para no perder músculo mientras bajás.'}
+];
+
+/* ================== CÁLCULOS ================== */
+const P = () => S.profile;
+function sortedWeights(){
+  const arr = Object.entries(S.logs).filter(([,l])=>num(l.weight)!=null).map(([d,l])=>({d,w:+l.weight})).sort((a,b)=>a.d<b.d?-1:1);
+  if(P() && !arr.some(x=>x.d<=P().startDate)) arr.unshift({d:P().startDate,w:+P().startWeight});
+  return arr;
+}
+function currentWeight(){ const w=sortedWeights(); return w.length? w[w.length-1].w : null; }
+function bmi(w){ const h=num(P()?.height); return (w&&h)? w/((h/100)**2) : null; }
+function bmiLabel(b){ if(b==null) return ''; if(b<18.5) return 'Bajo peso'; if(b<25) return 'Normal'; if(b<30) return 'Sobrepeso'; if(b<35) return 'Obesidad I'; if(b<40) return 'Obesidad II'; return 'Obesidad III'; }
+function weekNum(){ return P()? Math.max(1,Math.floor(dayDiff(P().startDate,todayISO())/7)+1) : 1; }
+function phase(){ const w=weekNum(); return PHASES.find(p=>w>=p.w[0]&&w<=p.w[1]); }
+function lastInjection(){ return [...S.injections].sort((a,b)=>a.date<b.date?1:-1)[0]; }
+function nextInjection(){ const l=lastInjection(); return l? addDays(l.date,7) : (P()?.startDate||todayISO()); }
+function currentDose(){ return lastInjection()?.dose ?? P()?.dose; }
+function nextSite(){ const l=lastInjection(); if(!l) return SITES[0]; const i=SITES.indexOf(l.site); return SITES[(i+1)%SITES.length]; }
+function streak(){ let n=0, d=todayISO(); if(!S.logs[d]) d=addDays(d,-1); while(S.logs[d]){ n++; d=addDays(d,-1);} return n; }
+function weekExMin(){ let t=0; for(let i=0;i<7;i++){ const l=S.logs[addDays(todayISO(),-i)]; if(l) t+= +l.exMin||0; } return t; }
+function latestBP(){ const e=Object.entries(S.logs).filter(([,l])=>l.bpS&&l.bpD).sort((a,b)=>a[0]<b[0]?1:-1)[0]; return e? {d:e[0],s:+e[1].bpS,dd:+e[1].bpD} : (P()?.bpS&&P()?.bpD? {d:P().startDate,s:+P().bpS,dd:+P().bpD}:null); }
+function bpTag(s,d){ if(s>=180||d>=120) return ['b','Muy alta: consultá YA']; if(s>=140||d>=90) return ['b','Alta']; if(s>=130||d>=80) return ['w','Elevada']; return ['g','Normal']; }
+function proteinTarget(){ const g=num(P()?.goalWeight)||currentWeight(); return g? Math.round(g*1.2) : null; }
+
+/* ================== GRÁFICO SVG ================== */
+function lineChart(points, opts={}){
+  if(points.length<2) return '<p class="muted">Cargá al menos 2 registros para ver el gráfico.</p>';
+  const W=640,H=200,pl=34,pr=10,pt=10,pb=24;
+  const xs=points.map(p=>new Date(p.d+'T12:00').getTime());
+  const series = opts.series || [{k:'v',c:'#1f6f6b'}];
+  let vals=[]; points.forEach(p=>series.forEach(s=>{ if(p[s.k]!=null) vals.push(p[s.k]); }));
+  if(opts.goal!=null) vals.push(opts.goal);
+  let mn=Math.min(...vals), mx=Math.max(...vals); if(mn===mx){mn-=1;mx+=1;} const pad=(mx-mn)*.1; mn-=pad; mx+=pad;
+  const x0=Math.min(...xs), x1=Math.max(...xs);
+  const X=t=>pl+(W-pl-pr)*((t-x0)/((x1-x0)||1)), Y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
+  let g='';
+  for(let i=0;i<=4;i++){ const v=mn+(mx-mn)*i/4, y=Y(v); g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#eee"/><text x="2" y="${y+3}">${fmt(v,0)}</text>`; }
+  if(opts.goal!=null){ const y=Y(opts.goal); g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e8724a" stroke-dasharray="5 4"/><text x="${W-pr-40}" y="${y-4}" style="fill:#e8724a">meta</text>`; }
+  series.forEach(s=>{
+    const pts=points.map((p,i)=>p[s.k]!=null?[X(xs[i]),Y(p[s.k])]:null).filter(Boolean);
+    g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+    pts.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${s.c}"/>`);
+  });
+  g+=`<text x="${pl}" y="${H-6}">${fdate(points[0].d)}</text><text x="${W-pr-80}" y="${H-6}">${fdate(points[points.length-1].d)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">${g}</svg>`;
+}
+
+/* ================== VISTAS ================== */
+let view='home', sub='';
+const V = {};
+
+V.setup = () => {
+  const p = P()||{};
+  return `<div class="card"><h2>${P()?'Ajustes de mi tratamiento':'¡Bienvenido! Empecemos 🚀'}</h2>
+  <p class="muted">Estos datos quedan guardados <b>solo en este dispositivo</b>. Nadie más los ve.</p>
+  <div class="grid">
+   <div><label>Tu nombre (opcional)</label><input id="f_name" value="${esc(p.name)}"></div>
+   <div><label>Fecha de inicio</label><input id="f_start" type="date" value="${esc(p.startDate||todayISO())}"></div>
+   <div><label>Peso inicial (kg) *</label><input id="f_sw" type="number" step="0.1" inputmode="decimal" value="${esc(p.startWeight)}"></div>
+   <div><label>Altura (cm)</label><input id="f_h" type="number" inputmode="numeric" value="${esc(p.height)}"></div>
+   <div><label>Peso meta (kg)</label><input id="f_gw" type="number" step="0.1" inputmode="decimal" value="${esc(p.goalWeight)}"></div>
+   <div><label>Dosis actual (mg)</label><select id="f_dose">${DOSES.map(d=>`<option ${(+p.dose||2.5)===d?'selected':''}>${d}</option>`).join('')}</select></div>
+   <div><label>Presión inicial (máx)</label><input id="f_bps" type="number" inputmode="numeric" placeholder="ej 140" value="${esc(p.bpS)}"></div>
+   <div><label>Presión inicial (mín)</label><input id="f_bpd" type="number" inputmode="numeric" placeholder="ej 90" value="${esc(p.bpD)}"></div>
+   <div><label>Cintura inicial (cm)</label><input id="f_waist" type="number" step="0.5" inputmode="decimal" value="${esc(p.waist)}"></div>
+   <div><label>Edad</label><input id="f_age" type="number" inputmode="numeric" value="${esc(p.age)}"></div>
+  </div>
+  <label>Condiciones que querés mejorar</label>
+  <div class="chips" id="f_cond">${['Presión alta','Apnea del sueño','Prediabetes/Diabetes','Colesterol alto','Hígado graso','Dolor de rodillas','Reflujo'].map(c=>`<span class="chip ${(p.cond||[]).includes(c)?'on':''}">${c}</span>`).join('')}</div>
+  <label>Tu "por qué": lo vas a ver todos los días</label>
+  <textarea id="f_why" placeholder="Ej: Quiero dormir sin roncar, dejar las pastillas de la presión y jugar con mis hijos sin cansarme.">${esc(p.why)}</textarea>
+  <button class="btn" onclick="saveSetup()">${P()?'Guardar cambios':'Empezar mi tratamiento'}</button>
+  ${P()?`<button class="btn alt" onclick="go('more')">Volver</button>`:''}
+  </div>`;
+};
+window.saveSetup = () => {
+  const sw=num($('#f_sw').value);
+  if(!sw){ toast('Cargá tu peso inicial'); return; }
+  S.profile = { ...(P()||{}), name:$('#f_name').value.trim(), startDate:$('#f_start').value||todayISO(), startWeight:sw,
+    height:num($('#f_h').value), goalWeight:num($('#f_gw').value), dose:+$('#f_dose').value,
+    bpS:num($('#f_bps').value), bpD:num($('#f_bpd').value), waist:num($('#f_waist').value), age:num($('#f_age').value),
+    cond:[...document.querySelectorAll('#f_cond .chip.on')].map(c=>c.textContent), why:$('#f_why').value.trim() };
+  save(); toast('¡Guardado! Ahora registrá tu primera dosis en 💉'); go('home');
+};
+
+V.home = () => {
+  const p=P(), cw=currentWeight(), lost=p.startWeight-cw, pct=lost/p.startWeight*100;
+  const b=bmi(cw), days=Math.max(0,dayDiff(p.startDate,todayISO()));
+  const goalPct = p.goalWeight && p.startWeight>p.goalWeight ? Math.max(0,Math.min(100,(p.startWeight-cw)/(p.startWeight-p.goalWeight)*100)) : null;
+  const q=QUOTES[days%QUOTES.length];
+  const ni=nextInjection(), nid=dayDiff(todayISO(),ni);
+  const bp=latestBP(); const st=streak(); const wm=weekExMin(); const ph=phase();
+  const next=MILESTONES.find(m=>pct<m.pct);
+  const logged=!!S.logs[todayISO()];
+  const wts=sortedWeights();
+  return `
+  <div class="card quote"><p>“${q}”</p><small>${p.name?esc(p.name)+' · ':''}Día ${days+1} de tu tratamiento · Semana ${weekNum()}</small></div>
+  ${!logged?`<div class="card" style="border-color:var(--acc)"><b>📝 Todavía no registraste hoy</b><p class="muted" style="margin:4px 0 0">Tarda 1 minuto: peso, cómo te sentís, ejercicio.</p><button class="btn acc" onclick="go('log')">Registrar mi día</button></div>`:''}
+  <div class="card"><h2>Mi progreso</h2>
+   <div class="grid">
+    <div class="stat"><small>Peso actual</small><b>${fmt(cw)} kg</b><small>inicio ${fmt(p.startWeight)} kg</small></div>
+    <div class="stat"><small>${lost>=0?'Bajé':'Subí'}</small><b style="color:${lost>0?'var(--ok)':'var(--pri)'}">${fmt(Math.abs(lost))} kg</b><small>${fmt(Math.abs(pct))}% del peso inicial</small></div>
+    <div class="stat"><small>IMC</small><b>${fmt(b)}</b><small>${bmiLabel(b)||'cargá tu altura'}</small></div>
+    <div class="stat"><small>Racha de registro</small><b>${st} 🔥</b><small>días seguidos</small></div>
+   </div>
+   ${goalPct!=null?`<h3>Camino a la meta (${fmt(p.goalWeight)} kg)</h3><div class="bar"><i style="width:${goalPct}%"></i></div><p class="muted">${fmt(goalPct,0)}% recorrido · faltan ${fmt(Math.max(0,cw-p.goalWeight))} kg</p>`:''}
+   ${lineChart(wts.map(x=>({d:x.d,v:x.w})),{goal:p.goalWeight})}
+  </div>
+  <div class="grid">
+   <div class="card" style="margin:0 0 14px"><h2>💉 Próxima dosis</h2><b style="font-size:20px">${!S.injections.length?'Registrá la primera':nid<0?'¡Atrasada!':nid===0?'¡Hoy!':`En ${nid} día${nid>1?'s':''}`}</b><p class="muted">${fdate(ni)} · ${fmt(currentDose())} mg<br>Sitio sugerido: ${nextSite()}</p></div>
+   <div class="card" style="margin:0 0 14px"><h2>❤️ Presión</h2>${bp?`<b style="font-size:20px">${bp.s}/${bp.dd}</b> <span class="tag ${bpTag(bp.s,bp.dd)[0]}">${bpTag(bp.s,bp.dd)[1]}</span><p class="muted">${fdate(bp.d)}</p>`:'<p class="muted">Sin registros. Medila y cargala en "Hoy".</p>'}</div>
+  </div>
+  <div class="card"><h2>🚶 Movimiento esta semana</h2><div class="bar"><i style="width:${Math.min(100,wm/ph.goal*100)}%"></i></div><p class="muted">${wm} de ${ph.goal} min · ${ph.t.split('(')[0].trim()}</p></div>
+  ${next?`<div class="card"><h2>🎯 Próximo hito de salud: −${next.pct}%</h2><p><b>${next.t}</b><br><span class="muted">${next.d}</span></p><p class="muted">Te faltan ${fmt(Math.max(0, cw - p.startWeight*(1-next.pct/100)))} kg para llegar.</p></div>`:''}
+  ${p.why?`<div class="card"><h2>💛 Mi porqué</h2><p style="margin:0;font-style:italic">${esc(p.why)}</p></div>`:''}
+  <p class="muted" style="text-align:center">Esta app es un registro personal, no reemplaza a tu médico.</p>`;
+};
+
+V.log = () => {
+  const d = (sub && /^\d{4}-/.test(sub)) ? sub : todayISO(); const l = S.logs[d] || {};
+  const chip = (arr, sel, id) => `<div class="chips" id="${id}">${arr.map(x=>`<span class="chip ${(sel||[]).includes(x)?'on':''}">${x}</span>`).join('')}</div>`;
+  const scale = (id,val,icons) => `<div class="scale" id="${id}">${icons.map((x,i)=>`<span class="chip ${+val===i+1?'on':''}" data-v="${i+1}">${x}</span>`).join('')}</div>`;
+  return `<div class="card"><h2>Registro del día</h2>
+  <label>Fecha</label><input type="date" id="l_date" value="${d}" onchange="sub=this.value;render()">
+  ${S.logs[d]?'<p class="okbox" style="margin-top:8px">Ya hay un registro para este día. Podés editarlo.</p>':''}
+  <h3>⚖️ Peso y medidas</h3>
+  <div class="grid"><div><label>Peso (kg)</label><input id="l_w" type="number" step="0.1" inputmode="decimal" value="${esc(l.weight)}" placeholder="opcional"></div>
+  <div><label>Cintura (cm)</label><input id="l_waist" type="number" step="0.5" inputmode="decimal" value="${esc(l.waist)}" placeholder="opcional"></div></div>
+  <h3>😊 Cómo me siento</h3>
+  <label>Ánimo</label>${scale('l_mood',l.mood,MOODS)}
+  <label>Energía (1 = nada, 5 = a full)</label>${scale('l_energy',l.energy,['1','2','3','4','5'])}
+  <label>Hambre / antojos</label>${scale('l_hunger',l.hunger,['Nada','Poca','Normal','Mucha','Muchísima'].map(x=>`<small style="font-size:12px">${x}</small>`))}
+  <label>Síntomas / efectos secundarios</label>${chip(SYMPTOMS,l.sym,'l_sym')}
+  <h3>❤️ Presión y sueño</h3>
+  <div class="grid3"><div><label>Máxima</label><input id="l_bps" type="number" inputmode="numeric" value="${esc(l.bpS)}"></div>
+  <div><label>Mínima</label><input id="l_bpd" type="number" inputmode="numeric" value="${esc(l.bpD)}"></div>
+  <div><label>Pulso</label><input id="l_hr" type="number" inputmode="numeric" value="${esc(l.hr)}"></div></div>
+  <div class="grid"><div><label>Horas de sueño</label><input id="l_sleep" type="number" step="0.5" inputmode="decimal" value="${esc(l.sleep)}"></div>
+  <div><label>¿Usaste CPAP?</label><select id="l_cpap"><option value="">—</option>${['Sí','No','No uso'].map(x=>`<option ${l.cpap===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
+  <label>Calidad del sueño / ronquidos</label>${chip(['Dormí bien','Me desperté cansado','Ronqué','Me desperté ahogado','Somnolencia de día'],l.sleepQ,'l_sleepq')}
+  <h3>🏃 Ejercicio</h3>
+  <div class="grid3"><div><label>Tipo</label><select id="l_ext"><option value="">Ninguno</option>${['Caminata','Fuerza','Bici','Natación','Otro'].map(x=>`<option ${l.exType===x?'selected':''}>${x}</option>`).join('')}</select></div>
+  <div><label>Minutos</label><input id="l_exm" type="number" inputmode="numeric" value="${esc(l.exMin)}"></div>
+  <div><label>Pasos</label><input id="l_steps" type="number" inputmode="numeric" value="${esc(l.steps)}"></div></div>
+  <h3>🥗 Alimentación</h3>
+  <div class="grid"><div><label>Vasos de agua (250 ml)</label><input id="l_water" type="number" inputmode="numeric" value="${esc(l.water)}"></div>
+  <div><label>¿Seguí el plan?</label><select id="l_plan"><option value="">—</option>${['Sí, todo','Casi todo','A medias','No'].map(x=>`<option ${l.plan===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
+  <label>Qué comí (opcional)</label><textarea id="l_food" placeholder="Desayuno..., almuerzo...">${esc(l.food)}</textarea>
+  <label>Notas: qué pasó hoy, logros, dificultades</label><textarea id="l_notes">${esc(l.notes)}</textarea>
+  <button class="btn" onclick="saveLog()">Guardar mi día</button>
+  ${S.logs[d]?`<button class="btn alt" onclick="delLog('${d}')">Borrar este registro</button>`:''}
+  </div>`;
+};
+window.saveLog = () => {
+  const d=$('#l_date').value||todayISO();
+  const sc=id=>{ const c=document.querySelector('#'+id+' .chip.on'); return c? +c.dataset.v : null; };
+  const ch=id=>[...document.querySelectorAll('#'+id+' .chip.on')].map(c=>c.textContent);
+  S.logs[d] = { weight:num($('#l_w').value), waist:num($('#l_waist').value), mood:sc('l_mood'), energy:sc('l_energy'), hunger:sc('l_hunger'),
+    sym:ch('l_sym'), bpS:num($('#l_bps').value), bpD:num($('#l_bpd').value), hr:num($('#l_hr').value), sleep:num($('#l_sleep').value),
+    cpap:$('#l_cpap').value, sleepQ:ch('l_sleepq'), exType:$('#l_ext').value, exMin:num($('#l_exm').value), steps:num($('#l_steps').value),
+    water:num($('#l_water').value), plan:$('#l_plan').value, food:$('#l_food').value.trim(), notes:$('#l_notes').value.trim() };
+  save();
+  const l=S.logs[d]; let msg='¡Día registrado! 🙌';
+  if(l.bpS>=180||l.bpD>=120) msg='⚠️ Presión muy alta: consultá a un médico ahora.';
+  else if(l.sym.includes('Dolor abdominal')||l.sym.includes('Vómitos')) msg='Guardado. Si el dolor o los vómitos son fuertes o persisten, consultá a tu médico.';
+  toast(msg); go('home');
+};
+window.delLog = d => { if(confirm('¿Borrar el registro del '+fdate(d)+'?')){ delete S.logs[d]; save(); toast('Borrado'); sub=''; render(); } };
+
+V.dose = () => {
+  const inj=[...S.injections].sort((a,b)=>a.date<b.date?1:-1);
+  const cd=currentDose();
+  let weeksOnDose=0; for(const i of inj){ if(i.dose===cd) weeksOnDose++; else break; }
+  return `<div class="card"><h2>💉 Registrar aplicación</h2>
+  <div class="grid"><div><label>Fecha</label><input type="date" id="i_date" value="${todayISO()}"></div>
+  <div><label>Dosis (mg)</label><select id="i_dose">${DOSES.map(d=>`<option ${+cd===d?'selected':''}>${d}</option>`).join('')}</select></div></div>
+  <label>Sitio de aplicación (sugerido: ${nextSite()})</label><select id="i_site">${SITES.map(s=>`<option ${s===nextSite()?'selected':''}>${s}</option>`).join('')}</select>
+  <label>Notas</label><input id="i_notes" placeholder="Ej: sin dolor, lapicera nueva">
+  <button class="btn" onclick="saveInj()">Guardar aplicación</button></div>
+
+  <div class="card"><h2>Estado</h2>
+   <div class="grid"><div class="stat"><small>Dosis actual</small><b>${fmt(cd)} mg</b><small>${weeksOnDose} aplicación(es) seguidas con esta dosis</small></div>
+   <div class="stat"><small>Próxima</small><b style="font-size:17px">${fdate(nextInjection())}</b><small>${nextSite()}</small></div></div>
+   ${weeksOnDose>=4 && cd<15?`<p class="warnbox" style="margin-top:10px">Ya llevás 4 o más semanas con ${fmt(cd)} mg. En la próxima consulta tu médico puede evaluar si conviene subir. <b>Nunca cambies la dosis por tu cuenta.</b></p>`:''}
+  </div>
+
+  <div class="card"><h2>Historial de aplicaciones</h2>
+  ${inj.length?`<div class="scroll"><table><tr><th>Fecha</th><th>Dosis</th><th>Sitio</th><th></th></tr>${inj.map(i=>`<tr><td>${fdate(i.date)}</td><td>${i.dose} mg</td><td>${esc(i.site)}${i.notes?`<br><span class="muted">${esc(i.notes)}</span>`:''}</td><td><a href="#" onclick="delInj('${i.id}');return false">✕</a></td></tr>`).join('')}</table></div>`:'<p class="muted">Todavía no registraste aplicaciones. ¿Hoy fue la primera? Cargala arriba.</p>'}
+  </div>
+
+  <div class="card"><h2>📘 Guía rápida de Mounjaro</h2>
+  <details open><summary>Escalado habitual de dosis</summary><p>El esquema típico empieza en <b>2,5 mg</b> durante 4 semanas. Después, si el médico lo indica, sube de a 2,5 mg cada 4 semanas o más: 5 → 7,5 → 10 → 12,5 → 15 mg (máximo). Muchas personas logran buenos resultados sin llegar al máximo.</p></details>
+  <details><summary>Cómo aplicar</summary><ul><li>Una vez por semana, el mismo día, con o sin comida.</li><li>Abdomen (a más de 5 cm del ombligo), muslo o parte trasera del brazo.</li><li>Rotá el sitio cada semana (la app te sugiere cuál).</li><li>Guardá las lapiceras en la heladera (2–8 °C), sin congelar.</li></ul></details>
+  <details><summary>Si me olvidé una dosis</summary><p>Según el prospecto: si pasaron <b>4 días o menos</b>, aplicala apenas te acuerdes. Si pasaron más, salteala y seguí con tu día habitual. Confirmalo con tu médico.</p></details>
+  <details><summary>Señales de alarma: consultá ya</summary><ul><li>Dolor abdominal fuerte y persistente (con o sin vómitos), que puede ir a la espalda.</li><li>Vómitos o diarrea que no te dejan hidratarte.</li><li>Dolor en la parte superior derecha del abdomen, piel u ojos amarillos.</li><li>Hinchazón de cara o garganta, dificultad para respirar.</li><li>Bulto en el cuello, ronquera persistente o dificultad para tragar.</li></ul></details>
+  </div>`;
+};
+window.saveInj = () => {
+  S.injections.push({ id:Date.now().toString(36), date:$('#i_date').value||todayISO(), dose:+$('#i_dose').value, site:$('#i_site').value, notes:$('#i_notes').value.trim() });
+  P().dose=+$('#i_dose').value;
+  save(); toast('Aplicación registrada 💉'); render();
+};
+window.delInj = id => { if(confirm('¿Borrar esta aplicación?')){ S.injections=S.injections.filter(i=>i.id!==id); save(); render(); } };
+
+V.food = () => {
+  const day = ((dayDiff(P().startDate,todayISO()))%7+7)%7;
+  const sel = (sub===''||isNaN(+sub)) ? day : +sub;
+  const pt = proteinTarget();
+  return `<div class="card"><h2>🍽️ El método del plato</h2>
+  <div class="grid">
+   <div class="stat"><small>½ plato</small><b style="font-size:16px">🥦 Verduras</b><small>todas las que quieras</small></div>
+   <div class="stat"><small>¼ plato</small><b style="font-size:16px">🍗 Proteína</b><small>tamaño de tu palma</small></div>
+   <div class="stat"><small>¼ plato</small><b style="font-size:16px">🍚 Carbohidrato</b><small>un puño (½ taza)</small></div>
+   <div class="stat"><small>Extra</small><b style="font-size:16px">🫒 Grasa buena</b><small>tamaño de un pulgar</small></div>
+  </div>
+  <p class="muted">Con Mounjaro vas a tener menos hambre: <b>comé primero la proteína</b>, después verduras y al final el carbohidrato. Pará cuando estés satisfecho, no lleno.</p>
+  ${pt?`<p class="okbox">Objetivo orientativo de proteína: <b>~${pt} g por día</b> (1,2 g por kg de tu peso meta). Ayuda a no perder músculo. Confirmalo con tu nutricionista.</p>`:''}
+  <p class="okbox">💧 Agua: <b>8–10 vasos por día</b> (2–2,5 L). Ayuda con el estreñimiento y los mareos.</p>
+  </div>
+
+  <div class="card"><h2>📅 Menú semanal</h2>
+  <div class="tabs2">${MENU.map((m,i)=>`<span class="chip ${i===sel?'on':''}" onclick="sub='${i}';render()">${m.d}${i===day?' · hoy':''}</span>`).join('')}</div>
+  ${MENU[sel].m.map(([t,x])=>`<div class="meal"><b>${t}</b><br>${x}</div>`).join('')}
+  <p class="muted">Bajo en sal (bueno para la presión). Usá condimentos: orégano, pimentón, ajo, limón, comino.</p>
+  </div>
+
+  <div class="card"><h2>✅ Elegir más · ⛔ Limitar</h2>
+  <div class="grid"><div><b style="color:var(--ok)">Elegir</b><ul><li>Pollo, pescado, huevo, carne magra</li><li>Legumbres</li><li>Verduras de todos los colores</li><li>Lácteos descremados</li><li>Frutas enteras</li><li>Integrales, avena</li><li>Agua, té, mate sin azúcar</li></ul></div>
+  <div><b style="color:var(--bad)">Limitar</b><ul><li>Frituras y comidas muy grasas (empeoran las náuseas)</li><li>Gaseosas y jugos azucarados</li><li>Alcohol</li><li>Fiambres, embutidos, snacks (mucha sal)</li><li>Facturas, galletitas, golosinas</li><li>Comer muy rápido</li></ul></div></div>
+  </div>
+
+  <div class="card"><h2>🩹 Si tenés efectos secundarios</h2>
+  <details><summary>Náuseas</summary><ul><li>Porciones chicas, varias veces al día.</li><li>Comé despacio y pará apenas te sientas satisfecho.</li><li>Evitá frituras, grasas y comidas muy condimentadas.</li><li>Galletitas de agua, caldo o té de jengibre pueden ayudar.</li></ul></details>
+  <details><summary>Estreñimiento</summary><ul><li>Más agua (llegá a 2 L o más).</li><li>Fibra: verduras, frutas con cáscara, avena, legumbres.</li><li>Caminar después de comer.</li></ul></details>
+  <details><summary>Reflujo / acidez</summary><ul><li>No te acuestes hasta 2–3 h después de comer.</li><li>Cena temprano y liviana.</li><li>Evitá café, mate en exceso, picante y chocolate si te afectan.</li></ul></details>
+  <details><summary>Fatiga / mareo</summary><ul><li>Revisá si estás comiendo muy poco: no saltees comidas.</li><li>Hidratate.</li><li>Si tomás medicación para la presión o la diabetes y te mareás, avisale a tu médico: al bajar de peso puede que haya que ajustarla.</li></ul></details>
+  </div>`;
+};
+
+V.ex = () => {
+  const ph=phase(), wm=weekExMin();
+  const exToday = S.logs[todayISO()]?.exMin;
+  return `<div class="card"><h2>${ph.t}</h2>
+  <p class="muted">Estás en la semana ${weekNum()} de tu tratamiento.</p>
+  <div class="bar"><i style="width:${Math.min(100,wm/ph.goal*100)}%"></i></div>
+  <p class="muted">Últimos 7 días: <b>${wm} / ${ph.goal} min</b>${exToday?` · hoy ${exToday} min ✅`:''}</p>
+  <div class="ex"><b>🚶 Cardio</b><br>${ph.cardio}</div>
+  <div class="ex"><b>💪 Fuerza</b>: ${ph.freq}<ul>${ph.str.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+  <button class="btn" onclick="go('log')">Registrar ejercicio de hoy</button>
+  </div>
+
+  <div class="card"><h2>¿Por qué fuerza y no solo caminar?</h2>
+  <p>Al bajar de peso rápido con estos medicamentos, una parte puede ser músculo. Hacer fuerza 2–3 veces por semana y comer suficiente proteína ayuda a que lo que bajes sea <b>grasa</b>, mantiene tu metabolismo y protege rodillas y espalda.</p></div>
+
+  <div class="card"><h2>Todas las fases</h2>
+  ${PHASES.map(p=>`<details ${p===ph?'open':''}><summary>${p.t}</summary><p><b>Cardio:</b> ${p.cardio}</p><p><b>Fuerza:</b> ${p.freq}</p><ul>${p.str.map(s=>`<li>${s}</li>`).join('')}</ul><p class="muted">Meta semanal: ${p.goal} min</p></details>`).join('')}
+  </div>
+
+  <div class="card"><h2>⚠️ Seguridad (presión y apnea)</h2>
+  <ul>
+   <li>Entrada en calor de 5 min y vuelta a la calma de 5 min.</li>
+   <li><b>No contengas la respiración</b> al hacer fuerza: exhalá en el esfuerzo (así sube menos la presión).</li>
+   <li>Si tu presión en reposo está en <b>180/110 o más</b>, no entrenes ese día y consultá.</li>
+   <li>Pará si tenés dolor de pecho, falta de aire desproporcionada, mareo o palpitaciones.</li>
+   <li>Hidratate antes, durante y después.</li>
+   <li>Pedile a tu médico un apto físico antes de subir la intensidad.</li>
+  </ul></div>`;
+};
+
+V.more = () => {
+  const tabs = [['hist','📊 Historial'],['mot','🏆 Logros'],['bench','🔎 Benchmark'],['data','💾 Respaldo'],['cfg','⚙️ Ajustes']];
+  const s = tabs.some(t=>t[0]===sub) ? sub : 'hist';
+  if(s==='cfg') return V.setup();
+  const body = {hist:histView,mot:motView,bench:benchView,data:dataView}[s]();
+  return `<div class="tabs2">${tabs.map(([k,t])=>`<span class="chip ${k===s?'on':''}" onclick="sub='${k}';render()">${t}</span>`).join('')}</div>${body}`;
+};
+
+function histView(){
+  const entries = Object.entries(S.logs).sort((a,b)=>a[0]<b[0]?1:-1);
+  const bps = Object.entries(S.logs).filter(([,l])=>l.bpS&&l.bpD).sort((a,b)=>a[0]<b[0]?-1:1).map(([d,l])=>({d,s:+l.bpS,dd:+l.bpD}));
+  const p=P(); if(p.bpS&&p.bpD&&!bps.some(x=>x.d<=p.startDate)) bps.unshift({d:p.startDate,s:+p.bpS,dd:+p.bpD});
+  const symCount={}; entries.forEach(([,l])=>(l.sym||[]).forEach(x=>symCount[x]=(symCount[x]||0)+1));
+  const moods=entries.filter(([,l])=>l.mood).slice(0,14).reverse();
+  return `<div class="card"><h2>❤️ Presión arterial</h2>${lineChart(bps,{series:[{k:'s',c:'#c2453b'},{k:'dd',c:'#1f6f6b'}]})}<p class="muted">Rojo: máxima · Verde: mínima</p></div>
+  <div class="card"><h2>😊 Ánimo últimos días</h2>${moods.length?`<p style="font-size:24px;letter-spacing:4px;margin:0">${moods.map(([,l])=>MOODS[l.mood-1]).join('')}</p>`:'<p class="muted">Sin datos aún.</p>'}</div>
+  <div class="card"><h2>🩹 Síntomas más frecuentes</h2>${Object.keys(symCount).length?Object.entries(symCount).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="tag w">${k} · ${v}</span>`).join(''):'<p class="muted">Ningún síntoma registrado 🎉</p>'}</div>
+  <div class="card"><h2>📒 Todos mis días (${entries.length})</h2>
+  ${entries.length?`<div class="scroll"><table><tr><th>Día</th><th>Peso</th><th>Ánimo</th><th>Presión</th><th>Ejercicio</th><th>Notas</th></tr>
+  ${entries.map(([d,l])=>`<tr onclick="editDay('${d}')" style="cursor:pointer"><td>${fdate(d)}</td><td>${l.weight?fmt(l.weight):''}</td><td>${l.mood?MOODS[l.mood-1]:''}</td><td>${l.bpS?l.bpS+'/'+l.bpD:''}</td><td>${l.exMin?l.exMin+'′ '+esc(l.exType||''):''}</td><td>${esc((l.notes||'').slice(0,60))}${(l.sym||[]).length?`<br><span class="muted">${l.sym.join(', ')}</span>`:''}</td></tr>`).join('')}</table></div><p class="muted">Tocá un día para editarlo.</p>`:'<p class="muted">Todavía no hay registros.</p>'}
+  </div>`;
+}
+window.editDay = d => { view='log'; sub=d; render(); window.scrollTo(0,0); };
+
+function motView(){
+  const p=P(), cw=currentWeight(), pct=(p.startWeight-cw)/p.startWeight*100, lost=p.startWeight-cw;
+  const st=streak(), nLogs=Object.keys(S.logs).length, nInj=S.injections.length;
+  const exDays=Object.values(S.logs).filter(l=>l.exMin>0).length;
+  const B=[
+   ['🚀','Empecé',true],['📝','Primer registro',nLogs>=1],['💉','Primera dosis',nInj>=1],
+   ['🔥','Racha 7 días',st>=7],['🔥','Racha 30 días',st>=30],['📅','4 dosis',nInj>=4],
+   ['⚖️','−2 kg',lost>=2],['⚖️','−5 kg',lost>=5],['⚖️','−10 kg',lost>=10],
+   ['❤️','−5% (presión)',pct>=5],['😴','−10% (apnea)',pct>=10],['🏅','−15%',pct>=15],
+   ['🚶','10 días con ejercicio',exDays>=10],['🏃','30 días con ejercicio',exDays>=30],['🎯','Meta alcanzada',!!(p.goalWeight&&cw<=p.goalWeight)]
+  ];
+  return `<div class="card"><h2>🏆 Mis logros</h2>${B.map(([i,t,on])=>`<div class="badge ${on?'on':''}"><span>${i}</span>${t}</div>`).join('')}</div>
+  <div class="card"><h2>🩺 Lo que gana tu cuerpo al bajar</h2>
+  ${MILESTONES.map(m=>`<div class="ex" style="border-color:${pct>=m.pct?'var(--ok)':'var(--line)'}"><b>${pct>=m.pct?'✅':'⬜'} −${m.pct}% (${fmt(p.startWeight*(1-m.pct/100))} kg): ${m.t}</b><br><span class="muted">${m.d}</span></div>`).join('')}
+  <p class="muted">Dato motivador: la tirzepatida (el principio activo de Mounjaro) fue aprobada en EE.UU. para tratar la apnea del sueño moderada a severa en personas con obesidad, porque en los estudios redujo mucho los episodios de apnea.</p></div>
+  <div class="card"><h2>💬 Frases para los días difíciles</h2>${QUOTES.map(q=>`<p style="margin:6px 0">• ${q}</p>`).join('')}</div>`;
+}
+
+function benchView(){
+  const rows=[
+   ['Shotsy','Registro de inyecciones con recordatorio, gráfico estimado del nivel del medicamento, efectos secundarios, peso, proteína y agua (Apple Health).','Solo iPhone, en inglés, funciones avanzadas pagas.'],
+   ['Otras apps "GLP-1 tracker"','Calendario de dosis, rotación de sitios, peso y síntomas.','Mayormente en inglés, con suscripción y poco foco en presión o apnea.'],
+   ['MyFitnessPal / Lose It!','Contador de calorías con base de alimentos enorme, escaneo de códigos de barras.','Cargar cada comida es tedioso; no siguen dosis ni síntomas.'],
+   ['Fitia','En español, planes de comida con platos latinos, contador de macros.','Plan pago; no está pensado para GLP-1.'],
+   ['Noom / programas GLP-1 (WW, etc.)','Coaching psicológico, lecciones diarias, comunidad.','Caros, con cuota mensual.'],
+   ['Happy Scale / Libra','Gráficos de tendencia que suavizan las subidas diarias de peso.','Solo peso.'],
+   ['Apps de tensiómetro (Omron, etc.)','Registro de presión arterial.','Solo presión.']
+  ];
+  const mine=['Dosis, rotación de sitio y próxima aplicación','Registro diario: peso, ánimo, energía, hambre, síntomas','Presión arterial con alerta, sueño, apnea y CPAP','Ejercicio con plan por fases y meta semanal','Menú semanal argentino con porciones visuales','Hitos de salud (−5% presión, −10% apnea) y logros','Tu "porqué" visible todos los días','Respaldo y exportación CSV para el médico','Gratis, en español, sin cuentas; los datos quedan en tu celu'];
+  return `<div class="card"><h2>🔎 Benchmark de apps similares</h2>
+  <p class="muted">Comparación según la información pública de cada app. Tomé lo mejor de cada una para esta app personal.</p>
+  <div class="scroll"><table><tr><th>App</th><th>Lo bueno</th><th>Limitaciones</th></tr>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div></div>
+  <div class="card"><h2>✨ Qué tiene tu app (todo junto)</h2><ul>${mine.map(m=>`<li>${m}</li>`).join('')}</ul>
+  <h3>Ideas para más adelante</h3><ul class="muted"><li>Notificación el día de la dosis.</li><li>Fotos de progreso (guardadas en el teléfono).</li><li>Sincronizar entre celular y computadora.</li><li>Línea de tendencia suavizada del peso.</li></ul></div>`;
+}
+
+function dataView(){
+  return `<div class="card"><h2>💾 Respaldo de mis datos</h2>
+  <p>Tus datos viven <b>solo en este navegador</b>. Si borrás los datos del navegador o cambiás de celular, se pierden. <b>Hacé un respaldo cada semana</b> (podés guardarlo en Drive o mandártelo por mail).</p>
+  <button class="btn" onclick="exportJSON()">⬇️ Descargar respaldo (.json)</button>
+  <label class="btn alt" style="text-align:center;color:var(--pri);font-size:16px">⬆️ Restaurar respaldo<input type="file" accept=".json,application/json" class="hide" onchange="importJSON(this)"></label>
+  <button class="btn alt" onclick="exportCSV()">📄 Exportar registros para el médico (.csv)</button>
+  <p class="muted">El CSV se abre en Excel o Google Sheets.</p>
+  </div>
+  <div class="card"><h2>Borrar todo</h2><p class="muted">Elimina todos los datos de este dispositivo. No se puede deshacer.</p><button class="btn" style="background:var(--bad)" onclick="wipe()">Borrar todos mis datos</button></div>`;
+}
+function dl(name,text,type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+window.exportJSON = () => dl(`mi-tratamiento-${todayISO()}.json`, JSON.stringify(S,null,2), 'application/json');
+window.importJSON = inp => { const f=inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.profile) throw 0; if(confirm('Esto reemplaza los datos actuales por los del respaldo. ¿Seguir?')){ S={...DEF,...d}; save(); toast('Respaldo restaurado'); go('home'); } }catch(e){ toast('Archivo no válido'); } }; r.readAsText(f); };
+window.exportCSV = () => {
+  const cols=['fecha','peso','cintura','animo','energia','hambre','sintomas','pres_max','pres_min','pulso','sueno_h','cpap','sueno','ejercicio','minutos','pasos','agua_vasos','plan','comidas','notas'];
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const lines=Object.entries(S.logs).sort().map(([d,l])=>[d,l.weight,l.waist,l.mood,l.energy,l.hunger,(l.sym||[]).join('; '),l.bpS,l.bpD,l.hr,l.sleep,l.cpap,(l.sleepQ||[]).join('; '),l.exType,l.exMin,l.steps,l.water,l.plan,l.food,l.notes].map(q).join(','));
+  const inj=['','APLICACIONES','fecha,dosis_mg,sitio,notas',...[...S.injections].sort((a,b)=>a.date<b.date?-1:1).map(i=>[i.date,i.dose,i.site,i.notes].map(q).join(','))];
+  dl(`registros-${todayISO()}.csv`, '\ufeff'+[cols.join(','),...lines,...inj].join('\n'), 'text/csv');
+};
+window.wipe = () => { if(confirm('¿Seguro? Se borran TODOS tus registros de este dispositivo.') && confirm('Última confirmación: ¿borrar todo?')){ localStorage.removeItem(KEY); S={...DEF, logs:{}, injections:[]}; go('home'); } };
+
+/* ================== NAVEGACIÓN ================== */
+window.go = v => { view=v; sub=''; render(); window.scrollTo(0,0); };
+window.render = function(){
+  const app=$('#app');
+  if(!P()){ app.innerHTML=V.setup(); $('#nav').style.display='none'; }
+  else { $('#nav').style.display='flex'; app.innerHTML=V[view](); $('#hdrTitle').textContent = P().name? `Vamos, ${P().name} 💪` : 'Mi Tratamiento 💪'; }
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  app.querySelectorAll('.chips .chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+  app.querySelectorAll('.scale').forEach(s=>s.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ const was=c.classList.contains('on'); s.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); if(!was) c.classList.add('on'); }));
+};
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+render();
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
